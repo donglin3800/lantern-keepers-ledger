@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Lantern Keeper's Ledger — Spot the Difference</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main id="ledger">
+  <header id="masthead">
+    <div id="title-block">
+      <h1>The Lantern Keeper's Ledger</h1>
+      <p id="tagline">Four pictures, each with a twin. Find every difference before the lantern burns down.</p>
+    </div>
+    <div id="score-card" aria-label="Score">
+      <div class="score-cell"><span class="score-label">Score</span><strong id="score">0</strong></div>
+      <div class="score-cell"><span class="score-label">Combo</span><strong id="combo">×1</strong></div>
+      <div class="score-cell"><span class="score-label">Best</span><strong id="best">0</strong></div>
+    </div>
+  </header>
+
+  <nav id="scene-tabs" aria-label="Choose a picture"></nav>
+
+  <section id="hud">
+    <div id="remaining-badge" aria-live="polite">
+      <strong id="remaining">8</strong>
+      <span id="remaining-word">still hidden</span>
+    </div>
+    <div id="found-pips" aria-label="Differences found"></div>
+    <div id="lantern-clock">
+      <span id="clock-label">Lantern</span>
+      <div id="clock-track"><div id="clock-fill"></div></div>
+      <strong id="clock-time">3:30</strong>
+    </div>
+    <div id="hud-buttons">
+      <button id="hint-button" type="button">Hint <span id="hints-left">(3)</span></button>
+      <button id="pause-button" type="button">Pause</button>
+      <button id="restart-button" type="button">Restart</button>
+      <button id="sound-button" type="button" aria-pressed="false">Sound on</button>
+    </div>
+  </section>
+
+  <section id="panels">
+    <figure class="panel" id="panel-left">
+      <figcaption>Original</figcaption>
+      <div class="canvas-wrap" id="wrap-left" tabindex="0" role="button"
+           aria-label="Original picture. Click a difference, or use arrow keys and Enter."></div>
+    </figure>
+    <figure class="panel" id="panel-right">
+      <figcaption>The twin</figcaption>
+      <div class="canvas-wrap" id="wrap-right" tabindex="0" role="button"
+           aria-label="Twin picture. Click a difference, or use arrow keys and Enter."></div>
+    </figure>
+    <div id="overlay" hidden>
+      <div id="overlay-card">
+        <h2 id="overlay-title">Picture complete</h2>
+        <div id="overlay-stars" aria-label="Stars earned"></div>
+        <p id="overlay-text"></p>
+        <div id="overlay-buttons">
+          <button id="overlay-primary" type="button">Next picture</button>
+          <button id="overlay-secondary" type="button">Play it again</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer id="ledger-foot">
+    <p id="toast" aria-live="polite">Click either picture where the twins disagree.</p>
+    <p id="keys-help">
+      Mouse: click a difference &nbsp;·&nbsp; Keys: arrows move the ring, Enter guesses,
+      Tab swaps picture, H hint, P pause, R restart, 1–4 choose picture, M mute.
+      A miss costs 25 points and 5 seconds of lantern light.
+    </p>
+  </footer>
+</main>
+<script type="module" src="src/game.js"></script>
+</body>
+</html>
